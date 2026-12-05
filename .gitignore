@@ -1,0 +1,7 @@
+﻿.venv/
+.venv-1/
+__pycache__/
+*.db
+*.db-shm
+*.db-wal
+fact_sales_denormalized.csv

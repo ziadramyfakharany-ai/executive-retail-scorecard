@@ -1,0 +1,5 @@
+EXECUTIVE RETAIL SCORECARD — ACTION BRIEF
+Generated: 12/5/2026, 5:08:54 PM
+Filters: Year=All, Category=Clothing, Channel=All, Segment=All
+Gross Revenue: $456.5M | Orders: 165,897 | AOV: $3K | Active Customers: 80,935
+Priority Action: Clothing trails category peers ($456.5M). Reallocate ad spend from Early Bird Specials (9.59x ROAS) to Shop & Save Spectacular (32.78x ROAS).

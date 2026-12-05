@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Retail Scorecard</title>
+  <link rel="stylesheet" href="/static/styles.css?v=8" />
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+</head>
+<body>
+  <header class="scorecard-header">
+    <div class="title-block">
+      <h1>RETAIL SCORECARD</h1>
+      <span class="divider">|</span>
+      <p class="subtitle">WHERE ARE WE <span class="alert-text">UNDERPERFORMING?</span></p>
+      <div class="legend">
+        <span class="legend-item"><i class="dot dot-ok"></i> On / Above Benchmark</span>
+        <span class="legend-item"><i class="dot dot-alert"></i> Below Average / Low ROAS</span>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-item">
+        <label for="filterYear">Fiscal Year</label>
+        <select id="filterYear"><option value="All">All Years</option></select>
+      </div>
+      <div class="filter-item">
+        <label for="filterCategory">Category</label>
+        <select id="filterCategory"><option value="All">All Categories</option></select>
+      </div>
+      <div class="filter-item">
+        <label for="filterStore">Store Format</label>
+        <select id="filterStore"><option value="All">All Channels</option></select>
+      </div>
+      <div class="filter-item">
+        <label for="filterSegment">Segment</label>
+        <select id="filterSegment"><option value="All">All Segments</option></select>
+      </div>
+      <button id="resetBtn" class="btn-reset">Reset</button>
+    </div>
+  </header>
+
+  <main class="dashboard-wrapper">
+    <!-- Top Executive KPI Strip -->
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Gross Revenue</span>
+          <span class="kpi-badge">Star Schema Fact</span>
+        </div>
+        <div class="kpi-value" id="kpiRevenue">$0</div>
+        <div class="kpi-foot">Cumulative sales across selected filters</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Transactions</span>
+          <span class="kpi-badge">Fact_Sales</span>
+        </div>
+        <div class="kpi-value" id="kpiOrders">0</div>
+        <div class="kpi-foot">Completed POS &amp; online orders</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Average Order Value (AOV)</span>
+          <span class="kpi-badge">Basket Metric</span>
+        </div>
+        <div class="kpi-value" id="kpiAov">$0</div>
+        <div class="kpi-foot">Mean revenue per transaction</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Active Customers</span>
+          <span class="kpi-badge">Dim_Customers</span>
+        </div>
+        <div class="kpi-value" id="kpiCustomers">0</div>
+        <div class="kpi-foot">Unique purchasing accounts</div>
+      </div>
+    </section>
+
+    <!-- Dynamic Executive Call-to-Action Bar -->
+    <section class="cta-strip" id="ctaStrip">
+      <div class="cta-main">
+        <span class="cta-pill">RECOMMENDED ACTION</span>
+        <p class="cta-text" id="ctaHeadline">Analyzing underperforming segments...</p>
+      </div>
+      <div class="cta-buttons">
+        <button id="ctaFilterWorstBtn" class="btn-cta-primary">Focus Lowest Category</button>
+        <button id="ctaExportBtn" class="btn-cta-secondary">Export Action Brief</button>
+      </div>
+    </section>
+
+    <!-- Aligned 2x3 Executive Chart Grid -->
+    <section class="aligned-grid">
+      <!-- Row 1, Col 1 -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="question-title">How much are we selling by Category?</h2>
+          <span class="panel-tag">Dim_Products</span>
+        </div>
+        <div id="categoryChart" class="chart-area"></div>
+      </article>
+
+      <!-- Row 1, Col 2 -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="question-title">Campaign Revenue vs. ROAS Efficiency</h2>
+          <span class="panel-tag">Dim_Campaigns</span>
+        </div>
+        <div id="campaignComboChart" class="chart-area"></div>
+      </article>
+
+      <!-- Row 1, Col 3 -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="question-title">What is our Monthly Revenue Trend?</h2>
+          <span class="sub-legend"><i class="line-dark"></i> Actual &nbsp; <i class="line-light"></i> Avg</span>
+        </div>
+        <div id="revenueTrendChart" class="chart-area"></div>
+      </article>
+
+      <!-- Row 2, Col 1 -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="question-title">What is our Channel Mix by Store Format?</h2>
+          <span class="panel-tag">Dim_Stores</span>
+        </div>
+        <div id="storeDonutChart" class="chart-area"></div>
+      </article>
+
+      <!-- Row 2, Col 2 -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="question-title">Which Products lead SKU revenue performance?</h2>
+          <span class="panel-tag">Top 8 SKUs</span>
+        </div>
+        <div id="productLollipopChart" class="chart-area"></div>
+      </article>
+
+      <!-- Row 2, Col 3 -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="question-title">Who are our top Sales Representatives?</h2>
+          <span class="panel-tag">Dim_Salespersons</span>
+        </div>
+        <div id="salespersonColumnChart" class="chart-area"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/dashboard.js?v=8"></script>
+</body>
+</html>
